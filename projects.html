@@ -4,45 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | Projects &amp; Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <p>Personal Portfolio</p>
-    <nav aria-label="Primary Navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects/Work</a></li>
-        <li><a href="about.html">About/Contact</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="brand-mark">Personal Portfolio</p>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="projects.html">Projects/Work</a></li>
+          <li><a class="nav-link" href="about.html">About/Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <h1>Projects &amp; Work</h1>
-    <p>Placeholder overview of selected coursework, personal builds, and experiments.</p>
+    <section class="hero-section">
+      <h1>Projects &amp; Work</h1>
+      <p>Selected web development and Information Technology coursework builds hosted on <a href="https://github.com/nanguiano-byte">github.com/nanguiano-byte</a>.</p>
+    </section>
 
     <section aria-labelledby="web-projects-heading">
       <h2 id="web-projects-heading">Selected Projects</h2>
 
-      <article>
-        <h3>Project Alpha</h3>
-        <p>Placeholder description of what this project does and what problem it addresses.</p>
-      </article>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Multi-Page Portfolio Skeleton</h3>
+          <p>Three-page semantic HTML site (Home, Projects/Work, About/Contact) with accessible landmarks and consistent navigation.</p>
+        </article>
 
-      <article>
-        <h3>Project Beta</h3>
-        <p>Placeholder description of what this project does and what problem it addresses.</p>
-      </article>
+        <article class="card">
+          <h3>Onyx &amp; Gold Responsive Theme</h3>
+          <p>Custom CSS architecture using custom properties, an 8px spacing scale, Flexbox, Grid, and media queries for 320px, 768px, and 1200px.</p>
+        </article>
 
-      <article>
-        <h3>Project Gamma</h3>
-        <p>Placeholder description of what this project does and what problem it addresses.</p>
-      </article>
+        <article class="card">
+          <h3>IT &amp; Security Lab Notes</h3>
+          <p>Structured documentation covering core IT concepts, web fundamentals, and security-aware development practices.</p>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Student Name. All rights reserved.</p>
+  <footer class="site-footer">
+    <p>&copy; 2026 Nicholas Dave Anguiano. All rights reserved.</p>
   </footer>
 </body>
 </html>
