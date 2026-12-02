@@ -3,12 +3,13 @@
   --onyx: #0b0b0d;
   --surface: #141418;
   --surface-raised: #1b1b21;
-  --gold: #e0b83b;
-  --gold-bright: #f0cc54;
+  --accent: #c2fe0b;
+  --accent-bright: #d6ff47;
+  --accent-ink: #071405;
   --text: #f7f4ed;
-  --muted: #d6d0c4;
-  --border: rgba(224, 184, 59, 0.36);
-  --error-bg: #2a1416;
+  --muted: #d8d8d8;
+  --border: rgba(194, 254, 11, 0.35);
+  --error-bg: #2b1215;
   --error-text: #ff9aa2;
 }
 
@@ -22,7 +23,8 @@ body {
   min-width: 320px;
   background: var(--onyx);
   color: var(--text);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -38,24 +40,27 @@ h2,
 h3,
 legend {
   margin: 0 0 8px;
-  color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
+  color: var(--accent);
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
 }
 
 p {
   margin: 0 0 16px;
   color: var(--muted);
+  font-weight: 700;
 }
 
 a {
-  color: var(--gold);
+  color: var(--accent);
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--gold-bright);
-  outline: 2px solid var(--gold-bright);
+  color: var(--accent-bright);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
 }
 
@@ -77,7 +82,7 @@ label {
   display: block;
   margin-bottom: 8px;
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 input,
@@ -88,15 +93,16 @@ textarea {
   border-radius: 4px;
   background: var(--onyx);
   color: var(--text);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
   font-size: 16px;
 }
 
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--gold-bright);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
-  border-color: var(--gold-bright);
+  border-color: var(--accent-bright);
 }
 
 input[aria-invalid="true"],
@@ -105,21 +111,21 @@ textarea[aria-invalid="true"] {
 }
 
 button {
-  padding: 8px 24px;
-  border: 1px solid var(--gold);
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: var(--gold);
-  color: var(--onyx);
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: 15px;
   cursor: pointer;
 }
 
 button:hover,
 button:focus-visible {
-  background: var(--gold-bright);
-  outline: 2px solid var(--gold-bright);
+  background: var(--accent-bright);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 2px;
 }
 
@@ -147,12 +153,35 @@ button:focus-visible {
   gap: 8px;
 }
 
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
 .brand-mark {
   margin: 0;
-  color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
+  color: var(--accent);
+  font-family: "Courier New", Courier, monospace;
   font-size: 24px;
   font-weight: 700;
+}
+
+.nav-toggle {
+  padding: 8px 16px;
+  background: var(--surface-raised);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.primary-nav {
+  display: none;
+}
+
+.primary-nav.is-open {
+  display: block;
 }
 
 .nav-list {
@@ -160,7 +189,7 @@ button:focus-visible {
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
 }
 
@@ -171,13 +200,14 @@ button:focus-visible {
   border-radius: 4px;
   text-decoration: none;
   color: var(--text);
+  font-weight: 700;
 }
 
 .nav-link[aria-current="page"] {
-  border-color: var(--gold);
+  border-color: var(--accent);
   background: var(--surface-raised);
-  color: var(--gold);
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .hero-section {
@@ -186,6 +216,26 @@ button:focus-visible {
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 24px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.filter-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 
 .card-grid,
@@ -197,14 +247,20 @@ button:focus-visible {
 
 .card,
 .info-panel,
-.form-section {
+.form-section,
+.github-section {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 24px;
 }
 
-.form-section {
+.card.is-hidden {
+  display: none;
+}
+
+.form-section,
+.github-section {
   margin-top: 24px;
 }
 
@@ -212,18 +268,48 @@ button:focus-visible {
   margin-bottom: 16px;
 }
 
-.error-message {
+.error-message,
+.status-message {
   display: none;
   margin-top: 8px;
-  padding: 8px;
+  padding: 8px 16px;
   border-radius: 4px;
-  background: var(--error-bg);
-  color: var(--error-text);
   font-size: 14px;
+  font-weight: 700;
 }
 
-.error-message.is-visible {
+.error-message {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.status-message {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.error-message.is-visible,
+.status-message.is-visible {
   display: block;
+}
+
+.github-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+}
+
+.github-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
 }
 
 /* ID selectors */
@@ -235,7 +321,8 @@ button:focus-visible {
 #web-projects-heading,
 #bio-heading,
 #contact-heading,
-#form-heading {
+#form-heading,
+#github-heading {
   margin-bottom: 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
@@ -253,10 +340,29 @@ button:focus-visible {
     align-items: center;
   }
 
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav,
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
   .card-grid,
   .info-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+  }
+
+  .github-card {
+    flex-direction: row;
+    align-items: center;
   }
 }
 

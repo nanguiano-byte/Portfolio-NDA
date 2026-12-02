@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | Projects &amp; Work</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <p class="brand-mark">Personal Portfolio</p>
-      <nav aria-label="Primary Navigation">
+      <div class="header-top">
+        <p class="brand-mark">Personal Portfolio</p>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Home</a></li>
           <li><a class="nav-link" href="projects.html" aria-current="page">Projects/Work</a></li>
@@ -32,18 +32,24 @@
     <section aria-labelledby="web-projects-heading">
       <h2 id="web-projects-heading">Selected Projects</h2>
 
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="web">Web</button>
+        <button type="button" class="filter-btn" data-filter="security">Security &amp; IT</button>
+      </div>
+
       <div class="card-grid">
-        <article class="card">
+        <article class="card" data-category="web">
           <h3>Multi-Page Portfolio Skeleton</h3>
           <p>Three-page semantic HTML site (Home, Projects/Work, About/Contact) with accessible landmarks and consistent navigation.</p>
         </article>
 
-        <article class="card">
-          <h3>Onyx &amp; Gold Responsive Theme</h3>
+        <article class="card" data-category="web">
+          <h3>Onyx &amp; Neon Responsive Theme</h3>
           <p>Custom CSS architecture using custom properties, an 8px spacing scale, Flexbox, Grid, and media queries for 320px, 768px, and 1200px.</p>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="security">
           <h3>IT &amp; Security Lab Notes</h3>
           <p>Structured documentation covering core IT concepts, web fundamentals, and security-aware development practices.</p>
         </article>
@@ -54,5 +60,38 @@
   <footer class="site-footer">
     <p>&copy; 2026 Nicholas Dave Anguiano. All rights reserved.</p>
   </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.querySelector("#nav-toggle");
+      const primaryNav = document.querySelector("#primary-nav");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".card");
+
+      if (navToggle && primaryNav) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = primaryNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const selected = btn.getAttribute("data-filter");
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove("is-active");
+          });
+          btn.classList.add("is-active");
+
+          cards.forEach(function (card) {
+            const category = card.getAttribute("data-category");
+            const show = selected === "all" || category === selected;
+            card.classList.toggle("is-hidden", !show);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
