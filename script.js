@@ -178,11 +178,7 @@
         details.appendChild(bio);
 
         const meta = document.createElement("p");
-        meta.textContent = "Public Repositories: " + reposCount + " — ";
-        const profileLink = document.createElement("a");
-        profileLink.href = data.html_url || "https://github.com/nanguiano-byte";
-        profileLink.textContent = "View GitHub Profile";
-        meta.appendChild(profileLink);
+        meta.textContent = "Public Repositories: " + reposCount;
         details.appendChild(meta);
 
         githubCard.appendChild(details);
