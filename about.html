@@ -17,15 +17,15 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Home</a></li>
           <li><a class="nav-link" href="projects.html">Projects/Work</a></li>
-          <li><a class="nav-link" href="about.html">About/Contact</a></li>
+          <li><a class="nav-link" href="about.html" aria-current="page">About/Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero-section">
-      <h1>About &amp; Contact</h1>
+    <section class="hero-section" aria-labelledby="about-page-heading">
+      <h1 id="about-page-heading">About &amp; Contact</h1>
     </section>
 
     <div class="info-grid">
@@ -52,10 +52,113 @@
         </ul>
       </section>
     </div>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Send a Message</h2>
+
+      <form id="contact-form" novalidate>
+        <fieldset>
+          <legend>Your Details</legend>
+
+          <div class="field-group">
+            <label for="visitor-name">Full Name</label>
+            <input id="visitor-name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+            <p id="name-error" class="error-message" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="visitor-email">Email Address</label>
+            <input id="visitor-email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+            <p id="email-error" class="error-message" role="alert" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Message</legend>
+
+          <div class="field-group">
+            <label for="visitor-message">How can I help?</label>
+            <textarea id="visitor-message" name="message" rows="4" aria-describedby="message-error"></textarea>
+            <p id="message-error" class="error-message" role="alert" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <button type="submit">Send Message</button>
+        <p id="form-status" class="error-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
     <p>&copy; 2026 Nicholas Dave Anguiano. All rights reserved.</p>
   </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("contact-form");
+      const nameInput = document.getElementById("visitor-name");
+      const emailInput = document.getElementById("visitor-email");
+      const messageInput = document.getElementById("visitor-message");
+      const nameError = document.getElementById("name-error");
+      const emailError = document.getElementById("email-error");
+      const messageError = document.getElementById("message-error");
+      const formStatus = document.getElementById("form-status");
+
+      function setFieldError(input, errorEl, text) {
+        if (text) {
+          input.setAttribute("aria-invalid", "true");
+          errorEl.textContent = text;
+          errorEl.classList.add("is-visible");
+        } else {
+          input.removeAttribute("aria-invalid");
+          errorEl.textContent = "";
+          errorEl.classList.remove("is-visible");
+        }
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        let firstInvalid = null;
+
+        const nameVal = nameInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const messageVal = messageInput.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!nameVal) {
+          setFieldError(nameInput, nameError, "Please enter your name.");
+          firstInvalid = firstInvalid || nameInput;
+        } else {
+          setFieldError(nameInput, nameError, "");
+        }
+
+        if (!emailVal || !emailPattern.test(emailVal)) {
+          setFieldError(emailInput, emailError, "Please enter a valid email address.");
+          firstInvalid = firstInvalid || emailInput;
+        } else {
+          setFieldError(emailInput, emailError, "");
+        }
+
+        if (!messageVal) {
+          setFieldError(messageInput, messageError, "Please enter a message before sending.");
+          firstInvalid = firstInvalid || messageInput;
+        } else {
+          setFieldError(messageInput, messageError, "");
+        }
+
+        formStatus.classList.remove("is-visible");
+        formStatus.textContent = "";
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        formStatus.textContent = "Thank you — your message has been validated locally.";
+        formStatus.classList.add("is-visible");
+      });
+    })();
+  </script>
 </body>
 </html>

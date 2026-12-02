@@ -1,12 +1,15 @@
-/* Spacing scale (multiples of 8px): 8px, 16px, 24px, 32px, 48px */
+/* 8px Spacing Scale: 8px, 16px, 24px, 32px, 48px */
 :root {
   --onyx: #0b0b0d;
   --surface: #141418;
-  --gold: #d4af37;
-  --gold-light: #e5c158;
-  --text: #f5f2eb;
-  --muted: #c4beb2;
-  --border: rgba(212, 175, 55, 0.3);
+  --surface-raised: #1b1b21;
+  --gold: #e0b83b;
+  --gold-bright: #f0cc54;
+  --text: #f7f4ed;
+  --muted: #d6d0c4;
+  --border: rgba(224, 184, 59, 0.36);
+  --error-bg: #2a1416;
+  --error-text: #ff9aa2;
 }
 
 /* Type selectors */
@@ -20,7 +23,8 @@ body {
   background: var(--onyx);
   color: var(--text);
   font-family: "Plus Jakarta Sans", sans-serif;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 main {
@@ -31,7 +35,8 @@ main {
 
 h1,
 h2,
-h3 {
+h3,
+legend {
   margin: 0 0 8px;
   color: var(--gold);
   font-family: "Cormorant Garamond", serif;
@@ -47,15 +52,81 @@ a {
   overflow-wrap: anywhere;
 }
 
-a:hover {
-  color: var(--gold-light);
+a:hover,
+a:focus-visible {
+  color: var(--gold-bright);
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+fieldset {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+}
+
+legend {
+  padding: 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--onyx);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+  border-color: var(--gold-bright);
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--error-text);
+}
+
+button {
+  padding: 8px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--onyx);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--gold-bright);
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
 }
 
 /* Class selectors */
 .site-header,
 .site-footer {
   background: var(--surface);
-  border-color: var(--border);
   padding: 16px;
 }
 
@@ -102,6 +173,13 @@ a:hover {
   color: var(--text);
 }
 
+.nav-link[aria-current="page"] {
+  border-color: var(--gold);
+  background: var(--surface-raised);
+  color: var(--gold);
+  font-weight: 600;
+}
+
 .hero-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -118,11 +196,34 @@ a:hover {
 }
 
 .card,
-.info-panel {
+.info-panel,
+.form-section {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 24px;
+}
+
+.form-section {
+  margin-top: 24px;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.error-message {
+  display: none;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--error-bg);
+  color: var(--error-text);
+  font-size: 14px;
+}
+
+.error-message.is-visible {
+  display: block;
 }
 
 /* ID selectors */
@@ -133,7 +234,8 @@ a:hover {
 #featured-heading,
 #web-projects-heading,
 #bio-heading,
-#contact-heading {
+#contact-heading,
+#form-heading {
   margin-bottom: 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
